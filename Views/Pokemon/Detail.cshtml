@@ -1,0 +1,128 @@
+﻿@model PokeDexApp.Models.Pokemon
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">← Voltar</a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Name"
+                 style="max-height:300px" />
+            <h2 class="text-capitalize mt-2">@Model.Name</h2>
+            <p class="text-muted">#@Model.PokeApiId.ToString("D3")</p>
+            <span class="badge type-@Model.Type1 fs-6">@Model.Type1</span>
+            @if (Model.Type2 != null)
+            {
+                <span class="badge type-@Model.Type2 fs-6">@Model.Type2</span>
+            }
+
+            @if (User.Identity!.IsAuthenticated)
+            {
+                bool isFav = ViewBag.IsFavorite ?? false;
+                <p class="text-muted small">Model.Id = @Model.Id</p>
+                <form asp-controller="Favorite" asp-action="Toggle" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="pokemonId" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl" value="/Pokemon/Detail/@Model.PokeApiId" />
+                    <button type="submit"
+                            class="btn @(isFav ? "btn-warning" : "btn-outline-warning") w-100">
+                        @(isFav ? "⭐ Remover dos favoritos" : "☆ Adicionar aos favoritos")
+                    </button>
+                </form>
+            }
+        </div>
+
+        <div class="col-md-8">
+            <h4 class="mb-3">Estatísticas base</h4>
+
+            @{
+                var stats = new[]
+                {
+                        ("HP", Model.Hp, "success"),
+                        ("Ataque", Model.Attack, "danger"),
+                        ("Defesa", Model.Defense, "primary"),
+                        ("Atq. Especial", Model.SpecialAttack, "warning"),
+                        ("Def. Especial", Model.SpecialDefense, "info"),
+                        ("Velocidade", Model.Speed, "secondary")
+                        };
+            }
+
+            @foreach (var (label, value, color) in stats)
+            {
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>@label</span>
+                        <strong>@value</strong>
+                    </div>
+                    <div class="progress" style="height:10px">
+                        <div class="progress-bar bg-@color" style="width:@(Math.Min(value, 150) * 100 / 150)%"></div>
+                    </div>
+                </div>
+            }
+
+            @if (User.Identity!.IsAuthenticated)
+            {
+                <hr />
+                <h5 class="mb-3">Adicionar à equipa</h5>
+
+                @if (ViewBag.Teams != null && ((List<PokeDexApp.Models.Team>)ViewBag.Teams).Any())
+                {
+                    var teams = (List<PokeDexApp.Models.Team>)ViewBag.Teams;
+
+                    <form asp-action="AddToTeam" asp-controller="Pokemon" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="pokemonId" value="@Model.Id" />
+
+                        <div class="d-flex gap-2 align-items-center flex-wrap">
+                            <select name="teamId" class="form-select" style="max-width:250px">
+                                @foreach (var team in teams)
+                                {
+                                    <option value="@team.Id">
+                                        @team.Name (@team.TeamPokemons.Count/6)
+                                    </option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-danger">
+                                + Adicionar à equipa
+                            </button>
+                        </div>
+                    </form>
+
+                    <a asp-controller="Team" asp-action="Index"
+                       class="btn btn-outline-secondary mt-2">
+                        Ver as minhas equipas →
+                    </a>
+                }
+                else
+                {
+                    <p class="text-muted">Ainda não tens equipas criadas.</p>
+                    <a asp-controller="Team" asp-action="Create"
+                       class="btn btn-danger">
+                        Criar primeira equipa
+                    </a>
+                }
+            }
+            else
+            {
+                <hr />
+                <p class="text-muted">Faz login para adicionar este Pokémon a uma equipa.</p>
+                <a asp-area="Identity" asp-page="/Account/Login"
+                   class="btn btn-outline-danger">
+                    Entrar →
+                </a>
+            }
+        </div>
+    </div>
+</div>

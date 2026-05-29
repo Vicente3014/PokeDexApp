@@ -1,0 +1,115 @@
+﻿@model List<PokeDexApp.Models.Pokemon>
+
+@{
+    ViewData["Title"] = "Pokédex";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Pokédex</h1>
+
+    <form asp-action="Search" asp-controller="Pokemon" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="query" class="form-control form-control-lg"
+                   placeholder="Pesquisar Pokémon por nome ou número..." />
+            <button class="btn btn-danger" type="submit">Pesquisar</button>
+        </div>
+    </form>
+
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+        @foreach (var p in Model)
+        {
+            <div class="col">
+                <a asp-action="Detail" asp-controller="Pokemon"
+                   asp-route-nameOrId="@p.PokeApiId"
+                   class="text-decoration-none">
+                    <div class="card h-100 text-center shadow-sm pokemon-card">
+                        <img src="@p.ImageUrl" class="card-img-top p-2"
+                             alt="@p.Name" style="height:120px;object-fit:contain" />
+                        <div class="card-body p-2">
+                            <p class="text-muted small mb-1">#@p.PokeApiId.ToString("D3")</p>
+                            <h6 class="card-title text-capitalize mb-1">@p.Name</h6>
+                            <span class="badge type-@p.Type1">@p.Type1</span>
+                            @if (p.Type2 != null)
+                            {
+                                <span class="badge type-@p.Type2">@p.Type2</span>
+                            }
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+    @{
+        int current = ViewBag.CurrentPage;
+        int total = ViewBag.TotalPages;
+
+        // Janela de páginas visíveis (máximo 5 à volta da atual)
+        int windowSize = 5;
+        int halfWindow = windowSize / 2;
+        int startPage = Math.Max(1, current - halfWindow);
+        int endPage = Math.Min(total, startPage + windowSize - 1);
+
+        // Ajusta o início se estivermos perto do fim
+        if (endPage - startPage < windowSize - 1)
+            startPage = Math.Max(1, endPage - windowSize + 1);
+    }
+
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center flex-wrap">
+
+            @* Primeira página *@
+            <li class="page-item @(current == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="1"
+                   title="Primeira página">«</a>
+            </li>
+
+            @* Anterior *@
+            <li class="page-item @(current == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(current - 1)"
+                   title="Página anterior">‹</a>
+            </li>
+
+            @* Reticências no início *@
+            @if (startPage > 1)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">…</span>
+                </li>
+            }
+
+            @* Páginas numeradas *@
+            @for (int p = startPage; p <= endPage; p++)
+            {
+                <li class="page-item @(p == current ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p">@p</a>
+                </li>
+            }
+
+            @* Reticências no fim *@
+            @if (endPage < total)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">…</span>
+                </li>
+            }
+
+            @* Seguinte *@
+            <li class="page-item @(current == total ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(current + 1)"
+                   title="Página seguinte">›</a>
+            </li>
+
+            @* Última página *@
+            <li class="page-item @(current == total ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@total"
+                   title="Última página">»</a>
+            </li>
+
+        </ul>
+
+        <p class="text-center text-muted small mt-1">
+            Página @current de @total — @total * 20 Pokémon no total
+        </p>
+    </nav>
+</div>

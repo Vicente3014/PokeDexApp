@@ -1,0 +1,138 @@
+﻿@using PokeDexApp.Models
+@{
+    ViewData["Title"] = "Histórico de Batalhas";
+    var simpleBattles = ViewBag.SimpleBattles as List<BattleResult> ?? new();
+    var teamBattles = ViewBag.TeamBattles as List<TeamBattleResult> ?? new();
+}
+
+<div class="container mt-4">
+    <h1 class="mb-1">🏆 Histórico de Batalhas</h1>
+    <p class="text-muted mb-4">As tuas últimas batalhas guardadas</p>
+
+    @if (!simpleBattles.Any() && !teamBattles.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <div style="font-size:3rem">⚔️</div>
+            <p class="mt-3 mb-2">Ainda não tens batalhas registadas.</p>
+            <a asp-controller="Battle" asp-action="Index" class="btn btn-danger me-2">Batalha simples</a>
+            <a asp-controller="TeamBattle" asp-action="Index" class="btn btn-outline-danger">Batalha de equipas</a>
+        </div>
+    }
+    else
+    {
+        <ul class="nav nav-tabs mb-4" id="historyTabs">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#simple">
+                    ⚡ Batalhas simples
+                    <span class="badge bg-danger ms-1">@simpleBattles.Count</span>
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#teams">
+                    🛡️ Batalhas de equipas
+                    <span class="badge bg-danger ms-1">@teamBattles.Count</span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            @* Tab batalhas simples *@
+            <div class="tab-pane fade show active" id="simple">
+                @if (!simpleBattles.Any())
+                {
+                    <p class="text-muted text-center py-4">Nenhuma batalha simples ainda.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Atacante</th>
+                                    <th>Defensor</th>
+                                    <th>Vencedor</th>
+                                    <th>Data</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var b in simpleBattles)
+                                {
+                                    <tr>
+                                        <td class="text-capitalize">@b.AttackerName</td>
+                                        <td class="text-capitalize">@b.DefenderName</td>
+                                        <td>
+                                            <span class="badge bg-success text-capitalize">
+                                                🏆 @b.WinnerName
+                                            </span>
+                                        </td>
+                                        <td class="text-muted small">
+                                            @b.BattledAt.ToString("dd/MM/yyyy HH:mm")
+                                        </td>
+                                        <td>
+                                            <a asp-action="SimpleBattle" asp-route-id="@b.Id"
+                                               class="btn btn-outline-secondary btn-sm">
+                                                Ver log
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            @* Tab batalhas de equipas *@
+            <div class="tab-pane fade" id="teams">
+                @if (!teamBattles.Any())
+                {
+                    <p class="text-muted text-center py-4">Nenhuma batalha de equipas ainda.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Equipa 1</th>
+                                    <th>Equipa 2</th>
+                                    <th>Vencedor</th>
+                                    <th>Turnos</th>
+                                    <th>Data</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var b in teamBattles)
+                                {
+                                    <tr>
+                                        <td>@b.Team1Name</td>
+                                        <td>@b.Team2Name</td>
+                                        <td>
+                                            <span class="badge bg-success">
+                                                🏆 @b.WinnerTeamName
+                                            </span>
+                                        </td>
+                                        <td class="text-muted small">@b.TotalTurns turnos</td>
+                                        <td class="text-muted small">
+                                            @b.BattledAt.ToString("dd/MM/yyyy HH:mm")
+                                        </td>
+                                        <td>
+                                            <a asp-action="TeamBattle" asp-route-id="@b.Id"
+                                               class="btn btn-outline-secondary btn-sm">
+                                                Rever
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+        </div>
+    }
+</div>

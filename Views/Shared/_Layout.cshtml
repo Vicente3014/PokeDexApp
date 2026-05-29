@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — PokéDex</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                🔴 PokéDex
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Pokemon" asp-action="Index">Pokédex</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Battle" asp-action="Index">⚔️ Batalha</a>
+                    </li>
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Team" asp-action="Index">As minhas equipas</a>
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="TeamBattle" asp-action="Index">🛡️ Batalha de Equipas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="History" asp-action="Index">🏆 Histórico</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">@User.Identity.Name</span>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-area="Identity" asp-page="/Account/Logout"
+                                  asp-route-returnUrl="/" method="post">
+                                <button class="btn btn-outline-light btn-sm my-1">Sair</button>
+                            </form>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Favorite" asp-action="Index">⭐ Favoritos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Profile" asp-action="Index">👤 Perfil</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-light btn-sm my-1 ms-2"
+                               asp-area="Identity" asp-page="/Account/Register">Registar</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-danger text-white text-center py-3 mt-5">
+        <small>PokéDex App — Projeto de Portfólio C# ASP.NET Core MVC</small>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,167 @@
+﻿@model PokeDexApp.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "O meu perfil";
+}
+
+<div class="container mt-4">
+    <div class="row g-4">
+
+        @* Cabeçalho do perfil *@
+        <div class="col-12">
+            <div class="card shadow-sm border-0 bg-danger text-white">
+                <div class="card-body py-4 text-center">
+                    <div style="font-size:4rem">🔴</div>
+                    <h2 class="mt-2 mb-1">@Model.Email</h2>
+                    <p class="mb-0 opacity-75">Treinador Pokémon</p>
+                </div>
+            </div>
+        </div>
+
+        @* Estatísticas gerais *@
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:2rem">🛡️</div>
+                    <h3 class="mt-2 mb-0">@Model.TotalTeams</h3>
+                    <p class="text-muted small mb-0">Equipas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:2rem">⚔️</div>
+                    <h3 class="mt-2 mb-0">@(Model.TotalSimpleBattles + Model.TotalTeamBattles)</h3>
+                    <p class="text-muted small mb-0">Batalhas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:2rem">⭐</div>
+                    <h3 class="mt-2 mb-0">@Model.TotalFavorites</h3>
+                    <p class="text-muted small mb-0">Favoritos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:2rem">🏆</div>
+                    <h3 class="mt-2 mb-0">@Model.TotalWins</h3>
+                    <p class="text-muted small mb-0">Vitórias</p>
+                </div>
+            </div>
+        </div>
+
+        @* Batalhas — detalhes *@
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white">⚔️ Batalhas</div>
+                <div class="card-body">
+                    <div class="row text-center g-3">
+                        <div class="col-6">
+                            <div class="fs-4 fw-500">@Model.TotalSimpleBattles</div>
+                            <div class="text-muted small">Batalhas simples</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-4 fw-500">@Model.TotalTeamBattles</div>
+                            <div class="text-muted small">Batalhas de equipas</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-4 fw-500 text-success">@Model.TotalWins</div>
+                            <div class="text-muted small">Vitórias</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-4 fw-500 text-danger">@Model.TotalLosses</div>
+                            <div class="text-muted small">Derrotas</div>
+                        </div>
+                    </div>
+
+                    @if (Model.TotalSimpleBattles > 0)
+                    {
+                        int winRate = (int)Math.Round((double)Model.TotalWins /
+                        Model.TotalSimpleBattles * 100);
+                        <hr />
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Taxa de vitória</span>
+                            <strong>@winRate%</strong>
+                        </div>
+                        <div class="progress" style="height:10px">
+                            <div class="progress-bar bg-success"
+                                 style="width:@winRate%"></div>
+                        </div>
+                    }
+
+                    @if (Model.LastWin != null)
+                    {
+                        <p class="text-muted small mt-3 mb-0">
+                            Último adversário derrotado:
+                            <strong class="text-capitalize">@Model.LastWin</strong>
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* Pokémon favorito e mais usado *@
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white">🌟 Destaque</div>
+                <div class="card-body">
+                    @if (Model.MostUsedPokemon != null)
+                    {
+                        <div class="text-center mb-3">
+                            <p class="text-muted small mb-1">Pokémon mais usado nas equipas</p>
+                            <img src="@Model.MostUsedPokemonImage"
+                                 style="height:100px;object-fit:contain" alt="@Model.MostUsedPokemon" />
+                            <h5 class="text-capitalize mt-1">@Model.MostUsedPokemon</h5>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-3">
+                            Ainda sem equipas criadas.
+                        </p>
+                    }
+
+                    <hr />
+
+                    <div class="text-center">
+                        <p class="text-muted small mb-1">Pokémon nas equipas</p>
+                        <h4>@Model.TotalPokemonInTeams</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Links rápidos *@
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="mb-3">Acesso rápido</h6>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a asp-controller="Pokemon" asp-action="Index"
+                           class="btn btn-outline-danger">📖 Pokédex</a>
+                        <a asp-controller="Team" asp-action="Index"
+                           class="btn btn-outline-primary">🛡️ As minhas equipas</a>
+                        <a asp-controller="Favorite" asp-action="Index"
+                           class="btn btn-outline-warning">⭐ Favoritos</a>
+                        <a asp-controller="History" asp-action="Index"
+                           class="btn btn-outline-secondary">🏆 Histórico</a>
+                        <a asp-controller="Battle" asp-action="Index"
+                           class="btn btn-outline-dark">⚔️ Batalha simples</a>
+                        <a asp-controller="TeamBattle" asp-action="Index"
+                           class="btn btn-outline-dark">🛡️ Batalha de equipas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

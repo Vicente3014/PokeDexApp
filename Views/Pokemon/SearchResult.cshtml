@@ -1,0 +1,21 @@
+﻿@model PokeDexApp.Models.Pokemon?
+
+@{
+    ViewData["Title"] = "Resultado da pesquisa";
+}
+
+<div class="container mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">← Voltar à Pokédex</a>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-warning">@ViewBag.Error</div>
+    }
+    else if (Model != null)
+    {
+        <p class="text-muted">Pokémon encontrado — a redirecionar para o detalhe...</p>
+        <script>
+            window.location.href = "@Url.Action("Detail", "Pokemon", new { nameOrId = Model.PokeApiId })";
+        </script>
+    }
+</div>

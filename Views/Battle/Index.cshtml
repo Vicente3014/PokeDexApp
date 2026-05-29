@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Simulador de Batalha";
+}
+
+<div class="container mt-4" style="max-width:600px">
+    <h1 class="mb-1">⚔️ Simulador de Batalha</h1>
+    <p class="text-muted mb-4">Escolhe dois Pokémon e descobre quem ganha!</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-action="Simulate" method="post">
+        @Html.AntiForgeryToken()
+        <div class="card shadow-sm border-0 p-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-5">
+                    <label class="form-label fw-500">Pokémon 1</label>
+                    <input type="text" name="attacker" class="form-control form-control-lg text-center"
+                           placeholder="Ex: pikachu" required />
+                </div>
+                <div class="col-2 text-center">
+                    <span style="font-size:2rem">⚡</span>
+                </div>
+                <div class="col-5">
+                    <label class="form-label fw-500">Pokémon 2</label>
+                    <input type="text" name="defender" class="form-control form-control-lg text-center"
+                           placeholder="Ex: charizard" required />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-danger btn-lg w-100 mt-4">
+                🥊 Iniciar Batalha!
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-4 text-muted small text-center">
+        Podes usar o nome (ex: bulbasaur) ou o número (ex: 25)
+    </div>
+</div>

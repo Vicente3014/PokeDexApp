@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="bg-danger text-white py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">🔴 PokéDex</h1>
+        <p class="lead mb-4">Explora mais de 1000 Pokémon, cria as tuas equipas e simula batalhas.</p>
+        <a asp-controller="Pokemon" asp-action="Index" class="btn btn-light btn-lg px-5">
+            Explorar Pokédex →
+        </a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body py-4">
+                    <div style="font-size:3rem">📖</div>
+                    <h4 class="mt-3">Pokédex completa</h4>
+                    <p class="text-muted">Pesquisa qualquer Pokémon por nome ou número. Vê as stats, tipos e evoluções.</p>
+                    <a asp-controller="Pokemon" asp-action="Index"
+                       class="btn btn-outline-danger">Explorar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body py-4">
+                    <div style="font-size:3rem">⚔️</div>
+                    <h4 class="mt-3">Gestor de Equipas</h4>
+                    <p class="text-muted">Cria equipas com até 6 Pokémon e guarda as tuas estratégias favoritas.</p>
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <a asp-controller="Team" asp-action="Index"
+                           class="btn btn-outline-danger">As minhas equipas</a>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Register"
+                           class="btn btn-outline-danger">Registar para começar</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body py-4">
+                    <div style="font-size:3rem">🏆</div>
+                    <h4 class="mt-3">Simulador de Batalha</h4>
+                    <p class="text-muted">Escolhe dois Pokémon e descobre quem ganha com base nas stats reais.</p>
+                    <a asp-controller="Battle" asp-action="Index"
+                       class="btn btn-outline-danger">Em breve</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

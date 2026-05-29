@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Nova equipa";
+}
+
+<div class="container mt-4" style="max-width:500px">
+    <h1 class="mb-4">Nova equipa</h1>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label">Nome da equipa</label>
+            <input type="text" name="name" class="form-control"
+                   placeholder="Ex: Os Meus Favoritos" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição (opcional)</label>
+            <textarea name="description" class="form-control" rows="3"
+                      placeholder="Descreve a tua estratégia..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger w-100">Criar equipa</button>
+        <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Cancelar</a>
+    </form>
+</div>

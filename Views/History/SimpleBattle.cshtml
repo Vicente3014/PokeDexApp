@@ -1,0 +1,56 @@
+﻿@model PokeDexApp.Models.BattleResult
+
+@{
+    ViewData["Title"] = "Detalhe da Batalha";
+}
+
+<div class="container mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">← Histórico</a>
+
+    <h1 class="mb-1">⚡ Batalha Simples</h1>
+    <p class="text-muted">@Model.BattledAt.ToString("dd/MM/yyyy HH:mm")</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-5">
+            <div class="card text-center shadow-sm
+                @(Model.WinnerName == Model.AttackerName ? "border-success border-2" : "")">
+                <div class="card-body py-4">
+                    <h4 class="text-capitalize">@Model.AttackerName</h4>
+                    @if (Model.WinnerName == Model.AttackerName)
+                    {
+                        <span class="badge bg-success">🏆 Vencedor</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 d-flex align-items-center justify-content-center">
+            <span style="font-size:2rem">⚡</span>
+        </div>
+        <div class="col-md-5">
+            <div class="card text-center shadow-sm
+                @(Model.WinnerName == Model.DefenderName ? "border-success border-2" : "")">
+                <div class="card-body py-4">
+                    <h4 class="text-capitalize">@Model.DefenderName</h4>
+                    @if (Model.WinnerName == Model.DefenderName)
+                    {
+                        <span class="badge bg-success">🏆 Vencedor</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">📋 Log completo</div>
+        <div class="card-body p-0">
+            <pre class="p-3 mb-0"
+                 style="font-size:13px;max-height:400px;overflow-y:auto;
+                        background:var(--bs-gray-100);white-space:pre-wrap">@Model.BattleLog</pre>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <a asp-controller="Battle" asp-action="Index" class="btn btn-danger">⚡ Nova batalha</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">← Histórico</a>
+    </div>
+</div>

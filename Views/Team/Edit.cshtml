@@ -1,0 +1,28 @@
+﻿@model PokeDexApp.Models.Team
+
+@{
+    ViewData["Title"] = "Editar equipa";
+}
+
+<div class="container mt-4" style="max-width:500px">
+    <h1 class="mb-4">✏️ Editar equipa</h1>
+
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Nome da equipa</label>
+            <input type="text" name="name" class="form-control"
+                   value="@Model.Name" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição (opcional)</label>
+            <textarea name="description" class="form-control"
+                      rows="3">@Model.Description</textarea>
+        </div>
+        <button type="submit" class="btn btn-danger w-100">Guardar alterações</button>
+        <a asp-action="Detail" asp-route-id="@Model.Id"
+           class="btn btn-outline-secondary w-100 mt-2">Cancelar</a>
+    </form>
+</div>
